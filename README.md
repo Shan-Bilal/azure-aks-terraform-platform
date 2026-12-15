@@ -6,6 +6,7 @@ A small Terraform project that defines the Azure network an AKS cluster could us
 
 - Resource group and virtual network (`10.0.0.0/16`).
 - Dedicated subnet for a future AKS cluster (`10.0.1.0/24`).
+- A network security group attached to the subnet. It uses Azure’s default NSG rules; application-specific ingress and egress policies are out of scope.
 - Configurable project, environment and Azure region. Defaults: `aks-platform`, `dev` and `germanywestcentral`.
 
 Terraform references keep the resources linked without repeating names. The network ranges are fixed for a single development environment. Check for address overlaps and size the subnet before reusing this configuration in another environment or connecting it to other networks.
